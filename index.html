@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FC Carrière IRL | Ultimate</title>
+    <!-- Polices gaming et modernes -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,800;1,900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Palette Ultimate Gaming */
+            --bg-dark: #07070a;
+            --bg-glass: rgba(20, 20, 30, 0.6);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --primary: #00ffcc; /* Néon Cyan */
+            --primary-glow: 0 0 15px rgba(0, 255, 204, 0.4);
+            --secondary: #ff007f; /* Néon Rose */
+            --gold: #f1c40f;
+            --text-main: #ffffff;
+            --text-dim: #8b8b99;
+            --success: #00ff66;
+            --danger: #ff3333;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(0, 255, 204, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(255, 0, 127, 0.08) 0%, transparent 50%);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 15px;
+            overflow-x: hidden;
+        }
+
+        /* Typographie */
+        h1, h2, h3 { font-family: 'Orbitron', sans-serif; text-transform: uppercase; }
+        h1 { font-size: 28px; text-align: center; color: var(--primary); text-shadow: var(--primary-glow); margin: 20px 0; }
+        h2 { font-size: 22px; margin-bottom: 10px; border-bottom: 2px solid var(--border-glass); padding-bottom: 10px;}
+        h4 { font-weight: 800; font-size: 18px; margin-bottom: 5px; }
+        
+        /* Conteneurs Glassmorphism */
+        .container {
+            max-width: 650px;
+            margin: 0 auto 20px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-glass);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .hidden { display: none !important; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Boutons Futuristes */
+        button {
+            width: 100%;
+            background: linear-gradient(135deg, rgba(0, 255, 204, 0.1), rgba(0, 255, 204, 0));
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: inset 0 0 10px rgba(0, 255, 204, 0.0);
+        }
+        button:active { transform: scale(0.97); }
+        button:hover { background: var(--primary); color: var(--bg-dark); box-shadow: var(--primary-glow); }
+        
+        button.btn-action { background: var(--primary); color: var(--bg-dark); }
+        button.btn-danger { border-color: var(--danger); color: var(--danger); }
+        button.btn-danger:hover { background: var(--danger); color: white; box-shadow: 0 0 15px rgba(255, 51, 51, 0.5); }
+        button.btn-loan { border-color: var(--secondary); color: var(--secondary); }
+        button.btn-loan:hover { background: var(--secondary); color: white; box-shadow: 0 0 15px rgba(255, 0, 127, 0.5); }
+
+        /* Inputs */
+        input, select {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--border-glass);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        input:focus, select:focus { outline: none; border-color: var(--primary); }
+
+        /* Checkboxes stylisées */
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            background: rgba(255,255,255,0.03);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border-glass);
+        }
+        .checkbox-wrapper input[type="checkbox"] { width: 24px; height: 24px; margin: 0 15px 0 0; accent-color: var(--primary); }
+        .checkbox-wrapper label { font-weight: 600; font-size: 14px; margin: 0; }
+
+        /* Cartes Joueurs Façon Ultimate Team */
+        .player-card {
+            position: relative;
+            background: linear-gradient(160deg, rgba(30, 30, 45, 0.8) 0%, rgba(15, 15, 20, 0.9) 100%);
+            border: 1px solid var(--border-glass);
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .player-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+            background: var(--primary); box-shadow: var(--primary-glow);
+        }
+
+        /* Badge OVR Hexagonal */
+        .ovr-badge {
+            position: absolute; top: 15px; right: 15px;
+            width: 50px; height: 55px;
+            background: linear-gradient(135deg, var(--gold), #b8860b);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            display: flex; align-items: center; justify-content: center;
+            color: #000; font-family: 'Orbitron', sans-serif; font-size: 22px; font-weight: 900;
+        }
+
+        /* Stats Grid */
+        .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 15px; }
+        .stat-box {
+            background: rgba(0,0,0,0.4); border: 1px solid var(--border-glass);
+            padding: 12px; border-radius: 10px; text-align: center;
+        }
+        .stat-box strong { display: block; font-family: 'Orbitron', sans-serif; font-size: 24px; color: var(--primary); }
+        .stat-box span { font-size: 11px; text-transform: uppercase; color: var(--text-dim); font-weight: 800; letter-spacing: 1px;}
+
+        /* Badges Nation / Club */
+        .tag {
+            display: inline-block; padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: 800; text-transform: uppercase; margin-right: 5px; margin-bottom: 10px;
+        }
+        .tag-club { background: rgba(255,255,255,0.1); color: #fff; }
+        .tag-intl-yes { background: rgba(0, 255, 102, 0.15); color: var(--success); border: 1px solid var(--success); }
+        .tag-intl-no { background: rgba(255, 51, 51, 0.15); color: var(--danger); border: 1px solid var(--danger); }
+
+        .text-accent { color: var(--primary); }
+        .text-gold { color: var(--gold); }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="setup-section">
+        <h1>FC CARRIÈRE IRL</h1>
+        <p style="text-align: center; color: var(--text-dim); margin-bottom: 25px;">Sélectionnez le nombre de légendes.</p>
+        <button onclick="initPlayers(1)">Carrière Solo (1 Joueur)</button>
+        <button onclick="initPlayers(2)">Co-op Local (2 Joueurs)</button>
+        <button onclick="initPlayers(3)">Trio Magique (3 Joueurs)</button>
+    </div>
+
+    <div class="container hidden" id="names-section">
+        <h2>Création des Profils</h2>
+        <div id="names-inputs"></div>
+        <button class="btn-action" onclick="setupClubs()">Générer les Carrières</button>
+    </div>
+
+    <div class="container hidden" id="play-section">
+        <h2 id="season-title">SAISON X / 15</h2>
+        <p id="intl-title" style="color: var(--gold); font-weight: 800; font-family: 'Orbitron', sans-serif; margin-bottom: 15px;"></p>
+        <div id="pre-match-content"></div>
+        <button class="btn-action" onclick="startIRLSession()">Lancer la Session IRL</button>
+    </div>
+
+    <div class="container hidden" id="input-section">
+        <h2>Saisie du Score IRL</h2>
+        <p style="color: var(--text-dim); font-size: 12px; margin-bottom: 20px;">1 But IRL = 5 Buts Club | 1 Passe IRL = 3 Passes Club<br><span style="color:var(--gold);">En sélection : 1 But IRL = 1 But.</span></p>
+        <div id="results-inputs"></div>
+        <button class="btn-action" onclick="simulateSeason()">Générer les Statistiques</button>
+    </div>
+
+    <div class="container hidden" id="simulation-section">
+        <h2>Bilan Saison <span id="sim-season-num"></span></h2>
+        <div id="simulation-content"></div>
+    </div>
+
+    <div class="container hidden" id="mercato-section">
+        <h2 style="color: var(--secondary);">MERCATO D'ÉTÉ</h2>
+        <div id="mercato-content"></div>
+    </div>
+
+    <div class="container hidden" id="endgame-section">
+        <h1 style="color: var(--gold); text-shadow: 0 0 20px rgba(241,196,15,0.5);">TEMPLE DE LA RENOMMÉE</h1>
+        <p style="text-align: center; margin-bottom: 25px;">Vos 15 saisons sont gravées dans l'histoire.</p>
+        <div id="endgame-content"></div>
+    </div>
+
+    <script>
+        let players = [];
+        let currentSeason = 1;
+        let currentPlayerIndex = 0;
+        const MAX_SEASONS = 15;
+
+        const nations = ["France 🇫🇷", "Espagne 🇪🇸", "Brésil 🇧🇷", "Angleterre 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "Italie 🇮🇹", "Allemagne 🇩🇪", "Argentine 🇦🇷"];
+        
+        // Base de données massive
+        const petitsClubs = [
+            { nom: "Red Star", ligue: "Ligue 2 🇫🇷", niv: 1 }, { nom: "Paris FC", ligue: "Ligue 2 🇫🇷", niv: 1 }, { nom: "Ajaccio", ligue: "Ligue 2 🇫🇷", niv: 1 },
+            { nom: "Sunderland", ligue: "Championship 🏴󠁧󠁢󠁥󠁮󠁧󠁿", niv: 1 }, { nom: "QPR", ligue: "Championship 🏴󠁧󠁢󠁥󠁮󠁧󠁿", niv: 1 }, { nom: "Millwall", ligue: "Championship 🏴󠁧󠁢󠁥󠁮󠁧󠁿", niv: 1 },
+            { nom: "Malaga CF", ligue: "Segunda 🇪🇸", niv: 1 }, { nom: "Zaragoza", ligue: "Segunda 🇪🇸", niv: 1 }, { nom: "Palerme", ligue: "Serie B 🇮🇹", niv: 1 },
+            { nom: "Parma", ligue: "Serie B 🇮🇹", niv: 1 }, { nom: "Schalke 04", ligue: "Bundesliga 2 🇩🇪", niv: 1 }, { nom: "St Pauli", ligue: "Bundesliga 2 🇩🇪", niv: 1 }
+        ];
+
+        const moyensClubs = [
+            { nom: "LOSC Lille", ligue: "Ligue 1 🇫🇷", niv: 2 }, { nom: "O. Lyonnais", ligue: "Ligue 1 🇫🇷", niv: 2 }, { nom: "RC Lens", ligue: "Ligue 1 🇫🇷", niv: 2 },
+            { nom: "Aston Villa", ligue: "Premier League 🏴󠁧󠁢󠁥󠁮󠁧󠁿", niv: 2 }, { nom: "West Ham", ligue: "Premier League 🏴󠁧󠁢󠁥󠁮󠁧󠁿", niv: 2 }, { nom: "Brighton", ligue: "Premier League 🏴󠁧󠁢󠁥󠁮󠁧󠁿", niv: 2 },
+            { nom: "Real Betis", ligue: "La Liga 🇪🇸", niv: 2 }, { nom: "Villarreal", ligue: "La Liga 🇪🇸", niv: 2 }, { nom: "Athletic Bilbao", ligue: "La Liga 🇪🇸", niv: 2 },
+            { nom: "Lazio", ligue: "Serie A 🇮🇹", niv: 2 }, { nom: "AS Roma", ligue: "Serie A 🇮🇹", niv: 2 }, { nom: "Fiorentina", ligue: "Serie A 🇮🇹", niv: 2 },
+            { nom: "E. Frankfurt", ligue: "Bundesliga 🇩🇪", niv: 2 }, { nom: "Wolfsburg", ligue: "Bundesliga 🇩🇪", niv: 2 }
+        ];
+
+        const grosClubs = [
+            { nom: "PSG", ligue: "Ligue 1 🇫🇷", niv: 3, europe: true },
+            { nom: "Manchester City", ligue: "Premier League 🏴󠁧󠁢󠁥󠁮󠁧󠁿", niv: 3, europe: true }, { nom: "Arsenal", ligue: "Premier League 🏴󠁧󠁢󠁥󠁮󠁧󠁿", niv: 3, europe: true }, { nom: "Liverpool", ligue: "Premier League 🏴󠁧󠁢󠁥󠁮󠁧󠁿", niv: 3, europe: true },
+            { nom: "Real Madrid", ligue: "La Liga 🇪🇸", niv: 3, europe: true }, { nom: "FC Barcelone", ligue: "La Liga 🇪🇸", niv: 3, europe: true },
+            { nom: "Juventus", ligue: "Serie A 🇮🇹", niv: 3, europe: true }, { nom: "AC Milan", ligue: "Serie A 🇮🇹", niv: 3, europe: true }, { nom: "Inter Milan", ligue: "Serie A 🇮🇹", niv: 3, europe: true },
+            { nom: "Bayern Munich", ligue: "Bundesliga 🇩🇪", niv: 3, europe: true }, { nom: "B. Dortmund", ligue: "Bundesliga 🇩🇪", niv: 3, europe: true }
+        ];
+
+        const defis = [
+            { desc: "Marque 2 buts de ton mauvais pied", valBut: 10, msg: "+10 Buts" },
+            { desc: "Marque un but en pleine lucarne", valNote: 1, msg: "+1 OVR" },
+            { desc: "Passe de l'extérieur du pied avant ton tir (mur/rebond)", valPasse: 8, msg: "+8 Passes" },
+            { desc: "Ne rate aucun cadre sur toute la session", valNote: 2, msg: "+2 OVR" },
+            { desc: "Marque deux buts de suite", valBut: 10, msg: "+10 Buts" }
+        ];
+
+        const events = [
+            { nom: "🔥 DERBY !", desc: "Pénalty de la victoire en fin de session.", bonusNote: 2, trophee: "Héros du Derby" },
+            { nom: "🏆 FINALE !", desc: "Dernier tir décisif pour gagner la coupe.", bonusNote: 3, trophee: "Vainqueur Coupe Nat." }
+        ];
+
+        function isWorldCup() { return currentSeason % 4 === 1; }
+        function isEuro() { return currentSeason % 4 === 3; }
+
+        function showSection(id) {
+            document.querySelectorAll('.container').forEach(el => el.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function initPlayers(count) {
+            let html = '';
+            let nationOptions = nations.map(n => `<option value="${n}">${n}</option>`).join('');
+            for(let i=0; i<count; i++) {
+                html += `<div class="player-card">
+                    <h4>JOUEUR ${i+1}</h4>
+                    <input type="text" id="pname_${i}" placeholder="Pseudo / Nom" required>
+                    <select id="pnation_${i}">${nationOptions}</select>
+                </div>`;
+            }
+            document.getElementById('names-inputs').innerHTML = html;
+            showSection('names-section');
+        }
+
+        function setupClubs() {
+            const inputs = document.querySelectorAll('#names-inputs input');
+            const selects = document.querySelectorAll('#names-inputs select');
+            players = [];
+            
+            inputs.forEach((input, i) => {
+                // Au début, choix entre 1 et 5 petits clubs
+                let nbChoix = Math.floor(Math.random() * 5) + 1;
+                let choixClubs = petitsClubs.sort(() => 0.5 - Math.random()).slice(0, nbChoix);
+                
+                players.push({
+                    nom: input.value || "Légende " + (i+1),
+                    nation: selects[i].value,
+                    note: 65,
+                    club: null, // Sera choisi à l'étape d'après
+                    clubPret: null,
+                    choixMercato: choixClubs,
+                    butsTotal: 0, passesTotal: 0, tropheesTotal: [], historique: [],
+                    selectionsNat: 0, isCalledUp: false
+                });
+            });
+            generatePreMatch();
+        }
+
+        function determineSelection(p) {
+            if (!(isWorldCup() || isEuro())) return false;
+            // Pitié : S'il est saison 8+ et jamais appelé, on le force
+            if (currentSeason >= 8 && p.selectionsNat === 0) return true;
+            // Sinon probabilité basée sur l'OVR (65 = 10%, 85 = 90%)
+            let chance = (p.note - 62) / 25; 
+            return Math.random() < chance;
+        }
+
+        function generatePreMatch() {
+            if(currentSeason > MAX_SEASONS) return triggerEndGame();
+
+            document.getElementById('season-title').innerText = `SAISON ${currentSeason} / ${MAX_SEASONS}`;
+            document.getElementById('intl-title').innerText = isWorldCup() ? "🏆 ANNÉE COUPE DU MONDE" : (isEuro() ? "🇪🇺 ANNÉE EURO/COPA" : "");
+
+            let html = ``;
+            players.forEach((p, index) => {
+                p.defiActuel = defis[Math.floor(Math.random() * defis.length)];
+                p.eventActuel = (Math.random() < 0.25) ? events[Math.floor(Math.random() * events.length)] : null;
+                p.isCalledUp = determineSelection(p);
+                
+                let clubActuel = p.clubPret ? p.clubPret : p.club;
+
+                html += `<div class="player-card">
+                    <div class="ovr-badge">${p.note}</div>
+                    <h4>${p.nom.toUpperCase()}</h4>
+                    
+                    ${!p.club ? `
+                        <div style="margin: 15px 0;">
+                            <label style="font-size: 12px; color: var(--text-dim);">SIGNER TON PREMIER CONTRAT :</label>
+                            <select id="start_club_${index}">
+                                ${p.choixMercato.map(c => `<option value='${JSON.stringify(c)}'>${c.nom} (${c.ligue})</option>`).join('')}
+                            </select>
+                        </div>
+                    ` : `
+                        <span class="tag tag-club">🛡️ ${clubActuel.nom}</span>
+                        ${(isWorldCup() || isEuro()) ? `<span class="tag ${p.isCalledUp ? 'tag-intl-yes' : 'tag-intl-no'}">✈️ ${p.isCalledUp ? 'Convoqué en Sélection' : 'Non Sélectionné'}</span>` : ''}
+                    `}
+
+                    <div style="background: rgba(0,255,204,0.05); padding: 12px; border-radius: 8px; border-left: 3px solid var(--primary); margin-top: 15px;">
+                        <span style="font-size:11px; color:var(--primary); font-weight:bold; letter-spacing:1px;">DÉFI ENTRAÎNEMENT</span><br>
+                        <span style="font-size:14px;">${p.defiActuel.desc}</span><br>
+                        <span style="font-size:12px; color:var(--gold);">${p.defiActuel.msg}</span>
+                    </div>
+                    
+                    ${p.eventActuel ? `<div style="background: rgba(255,0,127,0.1); padding: 12px; border-radius: 8px; border-left: 3px solid var(--secondary); margin-top: 10px;">
+                        <span style="font-size:11px; color:var(--secondary); font-weight:bold;">${p.eventActuel.nom}</span><br>
+                        <span style="font-size:13px;">${p.eventActuel.desc}</span>
+                    </div>` : ''}
+                </div>`;
+            });
+            document.getElementById('pre-match-content').innerHTML = html;
+            showSection('play-section');
+        }
+
+        function startIRLSession() {
+            players.forEach((p, index) => {
+                let select = document.getElementById(`start_club_${index}`);
+                if(select && !p.club) { p.club = JSON.parse(select.value); }
+            });
+            
+            let html = ``;
+            players.forEach((p, index) => {
+                let currentClub = p.clubPret ? p.clubPret : p.club;
+                html += `<div class="player-card">
+                    <div class="ovr-badge">${p.note}</div>
+                    <h4>${p.nom.toUpperCase()}</h4>
+                    <span class="tag tag-club">${currentClub.nom}</span>
+
+                    <div class="stats-grid" style="margin-bottom: 15px;">
+                        <input type="number" id="buts_irl_${index}" placeholder="⚽ Buts Club" min="0" max="10">
+                        <input type="number" id="passes_irl_${index}" placeholder="👟 Passes Club" min="0" max="10">
+                    </div>
+                    
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="defi_ok_${index}">
+                        <label>Défi réussi !</label>
+                    </div>
+                    
+                    ${p.eventActuel ? `
+                    <div class="checkbox-wrapper" style="border-color: var(--secondary);">
+                        <input type="checkbox" id="event_ok_${index}">
+                        <label style="color: var(--secondary);">${p.eventActuel.nom} Réussi !</label>
+                    </div>` : ''}
+                    
+                    ${p.isCalledUp ? `
+                        <div style="border-top: 1px dashed var(--border-glass); margin-top: 15px; padding-top: 15px;">
+                            <span class="tag tag-intl-yes">${p.nation}</span>
+                            <input type="number" id="buts_intl_${index}" placeholder="🌍 Buts Sélection" min="0" max="10" style="margin-top:10px;">
+                        </div>
+                    ` : ''}
+                </div>`;
+            });
+            document.getElementById('results-inputs').innerHTML = html;
+            showSection('input-section');
+        }
+
+        function simulateSeason() {
+            let championsLigue = {};
+
+            players.forEach((p, index) => {
+                let butsIRL = parseInt(document.getElementById(`buts_irl_${index}`).value) || 0;
+                let passesIRL = parseInt(document.getElementById(`passes_irl_${index}`).value) || 0;
+                let defiReussi = document.getElementById(`defi_ok_${index}`).checked;
+                let eventReussi = p.eventActuel ? document.getElementById(`event_ok_${index}`).checked : false;
+
+                let butsClub = butsIRL * 5;
+                let passesClub = passesIRL * 3;
+                let ptsLigue = butsClub + passesClub;
+                let tropheesSaison = [];
+
+                if(defiReussi) {
+                    if(p.defiActuel.valBut) butsClub += p.defiActuel.valBut;
+                    if(p.defiActuel.valPasse) passesClub += p.defiActuel.valPasse;
+                    if(p.defiActuel.valNote) p.note += p.defiActuel.valNote;
+                }
+
+                if(eventReussi && p.eventActuel) {
+                    p.note += p.eventActuel.bonusNote;
+                    tropheesSaison.push(p.eventActuel.trophee);
+                }
+
+                let butsIntl = 0;
+                if(p.isCalledUp) {
+                    p.selectionsNat++;
+                    butsIntl = parseInt(document.getElementById(`buts_intl_${index}`).value) || 0;
+                    if(butsIntl >= 3) p.note += 1;
+                    if(butsIntl >= 5) tropheesSaison.push(isWorldCup() ? "Vainqueur Coupe du Monde 🏆" : "Vainqueur Euro/Copa 🏆");
+                }
+
+                let currentClub = p.clubPret ? p.clubPret : p.club;
+
+                if(!championsLigue[currentClub.ligue]) championsLigue[currentClub.ligue] = [];
+                championsLigue[currentClub.ligue].push({ player: p, score: ptsLigue, buts: butsClub });
+
+                if(currentClub.europe && p.note > 80 && butsClub > 35 && Math.random() > 0.4) {
+                    tropheesSaison.push("Ligue des Champions 🇪🇺");
+                    p.note += 2;
+                }
+
+                if(p.note > 88 && butsClub > 45 && tropheesSaison.length > 0 && Math.random() > 0.5) {
+                    tropheesSaison.push("Ballon d'Or 🥇");
+                }
+
+                p.tempSaison = { clubJoue: currentClub, butsClub, passesClub, butsIntl, tropheesSaison };
+            });
+
+            Object.keys(championsLigue).forEach(ligue => {
+                let joueursDansLigue = championsLigue[ligue];
+                joueursDansLigue.sort((a, b) => b.score - a.score);
+                let meilleur = joueursDansLigue[0];
+                if(meilleur.score >= 40) { meilleur.player.tempSaison.tropheesSaison.push(`Champion ${ligue}`); meilleur.player.note += 1; }
+                let meilleurButeur = [...joueursDansLigue].sort((a, b) => b.buts - a.buts)[0];
+                if(meilleurButeur.buts >= 25) { meilleurButeur.player.tempSaison.tropheesSaison.push(`Soulier d'Or`); }
+            });
+
+            players.forEach(p => {
+                // Fin du prêt potentiel
+                if(p.clubPret) p.clubPret = null;
+
+                // Évolution OVR
+                if(p.tempSaison.butsClub < 10) p.note -= 1;
+                else if(p.tempSaison.butsClub > 25) p.note += 1;
+                else if(p.tempSaison.butsClub > 40) p.note += 2;
+                if(p.note > 99) p.note = 99;
+
+                if(p.tempSaison.tropheesSaison.length === 0) p.tempSaison.tropheesSaison.push("Saison blanche.");
+                
+                p.butsTotal += p.tempSaison.butsClub + p.tempSaison.butsIntl;
+                p.passesTotal += p.tempSaison.passesClub;
+                p.tropheesTotal.push(...p.tempSaison.tropheesSaison.filter(t => t !== "Saison blanche."));
+                p.historique.push(p.tempSaison);
+            });
+
+            document.getElementById('sim-season-num').innerText = currentSeason;
+            currentPlayerIndex = 0;
+            renderBilan();
+        }
+
+        function renderBilan() {
+            let p = players[currentPlayerIndex];
+            let s = p.tempSaison;
+            
+            let html = `
+                <div class="player-card">
+                    <div class="ovr-badge">${p.note}</div>
+                    <h4>${p.nom.toUpperCase()}</h4>
+                    <span class="tag tag-club">${s.clubJoue.nom}</span>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-box"><strong>${s.butsClub}</strong><span>Buts Club</span></div>
+                        <div class="stat-box"><strong>${s.passesClub}</strong><span>Passes D</span></div>
+                        ${p.isCalledUp ? `<div class="stat-box" style="grid-column: span 2;"><strong>${s.butsIntl}</strong><span style="color:var(--success);">Buts Sélection</span></div>` : ''}
+                    </div>
+
+                    <div style="margin-top: 20px; border-top: 1px solid var(--border-glass); padding-top: 15px;">
+                        <span style="font-size:11px; color:var(--gold); font-weight:bold; letter-spacing:1px;">🏆 PALMARÈS SAISON</span><br>
+                        <span style="font-size:14px; font-weight:600;">${s.tropheesSaison.join(' - ')}</span>
+                    </div>
+                </div>
+                
+                <button class="btn-action" onclick="lancerMercato()">Continuer vers le Mercato ➔</button>
+            `;
+            document.getElementById('simulation-content').innerHTML = html;
+            showSection('simulation-section');
+        }
+
+        function lancerMercato() {
+            let p = players[currentPlayerIndex];
+            
+            // Générer offres selon OVR
+            let poolClubs = p.note > 82 ? grosClubs : (p.note > 72 ? moyensClubs : petitsClubs);
+            let nbOffres = Math.floor(Math.random() * 4) + 1; // 1 à 4 offres
+            let offres = poolClubs.sort(() => 0.5 - Math.random()).slice(0, nbOffres);
+            
+            // Retirer le club actuel des offres
+            offres = offres.filter(c => c.nom !== p.club.nom);
+            if(offres.length === 0) offres = [poolClubs[Math.floor(Math.random()*poolClubs.length)]];
+
+            let html = `
+                <div class="player-card" style="border-color: var(--secondary);">
+                    <div class="ovr-badge">${p.note}</div>
+                    <h4>${p.nom.toUpperCase()}</h4>
+                    <p style="font-size: 13px; color: var(--text-dim); margin-bottom: 20px;">Club sous contrat : <strong class="text-main">${p.club.nom}</strong></p>
+                    
+                    <h4 style="font-size: 14px; color: var(--primary);">OFFRES DE TRANSFERT :</h4>
+                    <div style="margin-top: 15px;">
+            `;
+
+            offres.forEach((offre, i) => {
+                html += `<button class="btn-action" style="background: rgba(0,255,204,0.1); border-color: rgba(0,255,204,0.3);" onclick="accepterOffre('${JSON.stringify(offre)}')">Signer à ${offre.nom} (${offre.ligue})</button>`;
+            });
+
+            html += `</div>
+                    <div style="margin-top: 20px; border-top: 1px solid var(--border-glass); padding-top: 20px;">
+                        <button style="background: rgba(255,255,255,0.05); color: #fff; border-color: var(--border-glass);" onclick="resterClub()">Rester à ${p.club.nom}</button>
+                        ${p.note < 85 ? `<button class="btn-loan" onclick="demanderPret()">Demander un Prêt (1 an)</button>` : ''}
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('mercato-content').innerHTML = html;
+            showSection('mercato-section');
+        }
+
+        function accepterOffre(clubStr) {
+            players[currentPlayerIndex].club = JSON.parse(clubStr);
+            checkNextPlayer();
+        }
+
+        function resterClub() {
+            checkNextPlayer();
+        }
+
+        function demanderPret() {
+            // Prêté à un club de niveau inférieur
+            let pool = players[currentPlayerIndex].note > 75 ? moyensClubs : petitsClubs;
+            let clubPret = pool[Math.floor(Math.random() * pool.length)];
+            players[currentPlayerIndex].clubPret = clubPret;
+            alert(`Demande acceptée. Prêté à ${clubPret.nom} pour cette saison !`);
+            checkNextPlayer();
+        }
+
+        function checkNextPlayer() {
+            currentPlayerIndex++;
+            if (currentPlayerIndex < players.length) {
+                renderBilan();
+            } else {
+                currentSeason++;
+                generatePreMatch();
+            }
+        }
+
+        function triggerEndGame() {
+            let html = ``;
+            let sortedPlayers = [...players].sort((a, b) => b.note - a.note);
+
+            sortedPlayers.forEach((p, idx) => {
+                let tropheesList = p.tropheesTotal.reduce((acc, curr) => { acc[curr] = (acc[curr] || 0) + 1; return acc; }, {});
+                let palmaresHtml = Object.entries(tropheesList).map(([nom, qte]) => `<span style="color:var(--gold);">${qte}x</span> ${nom}`).join('<br>');
+                if(p.tropheesTotal.length === 0) palmaresHtml = "Aucun trophée majeur.";
+
+                html += `<div class="player-card">
+                    <div class="ovr-badge" style="width:60px; height:65px; font-size:26px;">${p.note}</div>
+                    <h2 style="color: #fff; border:none; margin:0;">#${idx+1} ${p.nom.toUpperCase()}</h2>
+                    <span class="tag tag-intl-yes">${p.nation} (${p.selectionsNat} sél.)</span>
+                    <span class="tag tag-club">${p.club.nom}</span>
+                    
+                    <div class="stats-grid" style="margin: 15px 0;">
+                        <div class="stat-box"><strong>${p.butsTotal}</strong><span>Buts Carrière</span></div>
+                        <div class="stat-box"><strong>${p.passesTotal}</strong><span>Passes Carrière</span></div>
+                    </div>
+                    
+                    <div style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 10px;">
+                        <h4 style="font-size:12px; color:var(--text-dim); letter-spacing:1px;">ARMOIRE À TROPHÉES</h4>
+                        <p style="font-size: 14px; font-weight: 600; line-height: 1.6; margin-top:5px;">${palmaresHtml}</p>
+                    </div>
+                </div>`;
+            });
+
+            html += `<button class="btn-action" style="margin-top: 20px;" onclick="location.reload()">NOUVELLE CARRIÈRE</button>`;
+            document.getElementById('endgame-content').innerHTML = html;
+            showSection('endgame-section');
+        }
+    </script>
+</body>
+</html>
